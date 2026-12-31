@@ -15,6 +15,10 @@ export class InventoryPage {
     this.cartBadge = page.getByTestId('shopping-cart-badge');
   }
 
+    async goto() {
+    await this.page.goto('/inventory.html');
+  }
+
   async addToCart(productName: string) {
     await this.items
       .filter({ has: this.page.getByText(productName, { exact: true }) })

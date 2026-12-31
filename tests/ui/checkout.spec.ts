@@ -1,10 +1,8 @@
-import { NOTIMP } from 'node:dns';
 import { test, expect } from '../../fixtures/pages';
 
 test.describe('Checkout', () => {
-  test.beforeEach(async ({ loginPage, inventoryPage, cartPage }) => {
-    await loginPage.goto();
-    await loginPage.login(process.env.STANDARD_USER!, process.env.PASSWORD!);
+  test.beforeEach(async ({ inventoryPage, cartPage }) => {
+    await inventoryPage.goto();
     await inventoryPage.addToCart('Sauce Labs Backpack');
     await inventoryPage.addToCart('Sauce Labs Bike Light');
     await inventoryPage.openCart();

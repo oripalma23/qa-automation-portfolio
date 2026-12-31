@@ -1,8 +1,7 @@
 import { test, expect } from '../../fixtures/pages';
 
-test('añadir dos productos al carrito', async ({ loginPage, inventoryPage, cartPage, page }) => {
-  await loginPage.goto();
-  await loginPage.login(process.env.STANDARD_USER!, process.env.PASSWORD!);
+test('añadir dos productos al carrito', async ({ inventoryPage, cartPage, page }) => {
+  await inventoryPage.goto();
 
   await inventoryPage.addToCart('Sauce Labs Backpack');
   await inventoryPage.addToCart('Sauce Labs Bike Light');

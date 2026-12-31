@@ -6,11 +6,12 @@ UI test automation with **Playwright + TypeScript** and performance tests with *
 
 ## What's inside
 
-| Folder | Content |
+| Path | Content |
 |---|---|
 | `pages/` | Page Objects |
 | `fixtures/` | Custom Playwright fixtures |
-| `tests/ui/` | UI tests: login (valid and invalid scenarios) and cart |
+| `tests/ui/` | UI tests: login, cart and checkout (valid and invalid scenarios) |
+| `tests/auth.setup.ts` | Logs in once and reuses the session with `storageState` |
 | `performance/` | k6 smoke, load and authenticated API flow tests |
 | `.github/workflows/` | CI pipeline with GitHub Actions |
 
@@ -37,7 +38,7 @@ k6 run performance/load.ts         # ramps up to 15 virtual users
 k6 run performance/api-flow.ts     # login with token and per-endpoint thresholds
 ```
 
-The performance tests define thresholds for p95 response time and error rate. If a threshold is not met, k6 exits with an error, so it can fail a pipeline.
+The load and API flow tests define thresholds for p95 response time and error rate. If a threshold is not met, k6 exits with an error, so it can fail a pipeline.
 
 ## Continuous integration
 
@@ -46,7 +47,6 @@ Playwright tests run on every push and pull request to `main`. Credentials are s
 ## Next steps
 
 - API tests with Playwright
-- Session reuse with `storageState`
 - Network mocking
 
 ## Author
