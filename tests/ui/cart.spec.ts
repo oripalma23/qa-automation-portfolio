@@ -1,13 +1,15 @@
 import { test, expect } from '../../fixtures/pages';
 
-test('añadir Sauce Labs Backpack al carrito', async ({ loginPage, page }) => {
+test('añadir dos productos al carrito', async ({ loginPage, inventoryPage, cartPage, page }) => {
   await loginPage.goto();
   await loginPage.login(process.env.STANDARD_USER!, process.env.PASSWORD!);
 
-  await page.getByTestId('add-to-cart-sauce-labs-backpack').click();
-  await page.getByTestId('shopping-cart-link').click();
+  await inventoryPage.addToCart('Sauce Labs Backpack');
+  await inventoryPage.addToCart('Sauce Labs Bike Light');
+  await expect(inventoryPage.cartBadge).toHaveText('2');
+
+  await inventoryPage.openCart();
 
   await expect(page).toHaveURL(/cart\.html/);
-  await expect(page.getByTestId('inventory-item')).toHaveCount(1);
-  await expect(page.getByTestId('inventory-item-name')).toHaveText('Sauce Labs Backpack');
+  await expect(cartPage.itemNames).toHaveText(['Sauce Labs Backpack', 'Sauce Labs Bike Light']);
 });
